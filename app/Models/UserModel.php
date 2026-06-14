@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class UserModel extends Model
+{
+    protected $table         = 'utilisateurs';
+    protected $primaryKey    = 'id';
+    protected $returnType    = 'array';
+    protected $useTimestamps = true;
+
+    protected $allowedFields = ['nom', 'email', 'mot_de_passe', 'role'];
+
+
+    protected $validationRules = [
+        'nom'           => 'required|min_length[2]|max_length[100]',
+        'email'         => 'required|valid_email|is_unique[utilisateurs.email]',
+        'mot_de_passe'  => 'required|min_length[6]',
+    ];
+}
